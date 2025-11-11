@@ -22,8 +22,8 @@ namespace DEMO_PieChart
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="Database2")]
-	public partial class DataBaseDataContext : System.Data.Linq.DataContext
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="CarManagement")]
+	public partial class DataBase2DataContext : System.Data.Linq.DataContext
 	{
 		
 		private static System.Data.Linq.Mapping.MappingSource mappingSource = new AttributeMappingSource();
@@ -38,31 +38,31 @@ namespace DEMO_PieChart
     partial void DeleteCAR(CAR instance);
     #endregion
 		
-		public DataBaseDataContext() : 
-				base(global::DEMO_PieChart.Properties.Settings.Default.Database2ConnectionString, mappingSource)
+		public DataBase2DataContext() : 
+				base(global::DEMO_PieChart.Properties.Settings.Default.CarManagementConnectionString1, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public DataBaseDataContext(string connection) : 
+		public DataBase2DataContext(string connection) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public DataBaseDataContext(System.Data.IDbConnection connection) : 
+		public DataBase2DataContext(System.Data.IDbConnection connection) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public DataBaseDataContext(string connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
+		public DataBase2DataContext(string connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public DataBaseDataContext(System.Data.IDbConnection connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
+		public DataBase2DataContext(System.Data.IDbConnection connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();
@@ -300,7 +300,7 @@ namespace DEMO_PieChart
 		
 		private string _CAR_DESCRIBE;
 		
-		private System.Nullable<long> _CAR_PRICE;
+		private System.Nullable<decimal> _CAR_PRICE;
 		
 		private System.Nullable<int> _CAR_QUANTITY;
 		
@@ -322,7 +322,7 @@ namespace DEMO_PieChart
     partial void OnCAR_TYPEChanged();
     partial void OnCAR_DESCRIBEChanging(string value);
     partial void OnCAR_DESCRIBEChanged();
-    partial void OnCAR_PRICEChanging(System.Nullable<long> value);
+    partial void OnCAR_PRICEChanging(System.Nullable<decimal> value);
     partial void OnCAR_PRICEChanged();
     partial void OnCAR_QUANTITYChanging(System.Nullable<int> value);
     partial void OnCAR_QUANTITYChanged();
@@ -436,8 +436,8 @@ namespace DEMO_PieChart
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CAR_PRICE", DbType="BigInt")]
-		public System.Nullable<long> CAR_PRICE
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CAR_PRICE", DbType="Decimal(12,2)")]
+		public System.Nullable<decimal> CAR_PRICE
 		{
 			get
 			{

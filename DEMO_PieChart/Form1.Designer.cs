@@ -39,25 +39,25 @@
             // 
             // pieChart1
             // 
-            this.pieChart1.Location = new System.Drawing.Point(159, 108);
+            this.pieChart1.Location = new System.Drawing.Point(94, 82);
             this.pieChart1.Name = "pieChart1";
-            this.pieChart1.Size = new System.Drawing.Size(647, 578);
+            this.pieChart1.Size = new System.Drawing.Size(772, 604);
             this.pieChart1.TabIndex = 0;
             this.pieChart1.Text = "pieChart1";
             this.pieChart1.ChildChanged += new System.EventHandler<System.Windows.Forms.Integration.ChildChangedEventArgs>(this.pieChart1_ChildChanged);
             // 
             // cartesianChart1
             // 
-            this.cartesianChart1.Location = new System.Drawing.Point(884, 63);
+            this.cartesianChart1.Location = new System.Drawing.Point(890, 426);
             this.cartesianChart1.Name = "cartesianChart1";
-            this.cartesianChart1.Size = new System.Drawing.Size(645, 644);
+            this.cartesianChart1.Size = new System.Drawing.Size(582, 281);
             this.cartesianChart1.TabIndex = 1;
             this.cartesianChart1.Text = "cartesianChart1";
             // 
             // dgvBrandStats
             // 
             this.dgvBrandStats.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvBrandStats.Location = new System.Drawing.Point(947, 74);
+            this.dgvBrandStats.Location = new System.Drawing.Point(974, 82);
             this.dgvBrandStats.Name = "dgvBrandStats";
             this.dgvBrandStats.RowHeadersWidth = 51;
             this.dgvBrandStats.RowTemplate.Height = 24;
@@ -67,7 +67,7 @@
             // dgvTotal
             // 
             this.dgvTotal.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvTotal.Location = new System.Drawing.Point(947, 239);
+            this.dgvTotal.Location = new System.Drawing.Point(974, 238);
             this.dgvTotal.Name = "dgvTotal";
             this.dgvTotal.RowHeadersWidth = 51;
             this.dgvTotal.RowTemplate.Height = 24;
@@ -81,7 +81,7 @@
             this.cbMonth.Name = "cbMonth";
             this.cbMonth.Size = new System.Drawing.Size(121, 24);
             this.cbMonth.TabIndex = 4;
-            this.cbMonth.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
+            this.cbMonth.SelectedIndexChanged += new System.EventHandler(this.cbMonth_SelectedIndexChanged);
             // 
             // Form1
             // 
