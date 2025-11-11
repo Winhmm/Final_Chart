@@ -1,0 +1,158 @@
+﻿CREATE TABLE CUSTOMER(
+	CUSTOMER_ID CHAR(9) CONSTRAINT CUSTOMER_CUSTOMERID_PK  PRIMARY KEY (CUSTOMER_ID),
+	CUSTOMER_ADDRESS NVARCHAR(200),
+	CUSTOMER_NAME NVARCHAR(100),
+	CUSTOMER_NUMBERS CHAR(10),
+);
+CREATE TABLE EMPLOYEE(
+	EMPLOYEE_ID CHAR(9) CONSTRAINT EMPLOYEE_EMPLOYEEID_PK PRIMARY KEY (EMPLOYEE_ID),
+	EMPLOYEE_NUMBERS INT,
+	EMPLOYEE_ACCOUNT VARCHAR(100),
+	EMPLOYEE_PASSWORD INT,
+	EMPLOYEE_MANAGER_ID CHAR(9) CONSTRAINT EMPLOYEE_MANGER_FK FOREIGN KEY (EMPLOYEE_MANAGER_ID) REFERENCES EMPLOYEE(EMPLOYEE_ID),
+	EMPLOYEE_ROLE NVARCHAR(50)
+	
+);
+
+CREATE TABLE CAR (
+	CAR_ID INT CONSTRAINT CAR_CARID_PK PRIMARY KEY (CAR_ID),
+	CAR_NAME NVARCHAR(100),
+	CAR_BRAND NVARCHAR(100),
+	CAR_TYPE CHAR(1),
+	CAR_DESCRIBE NVARCHAR(300),
+	CAR_PRICE DECIMAL(12,2),
+	CAR_QUANTITY INT,
+	CAR_IMAGE VARCHAR(100)
+);
+
+CREATE TABLE MANAGEMENT(
+	STT INT CONSTRAINT MANAGEMENT_STT_PK PRIMARY KEY (STT),
+	CAR_ID INT CONSTRAINT MANAGEMENT_CARID_FK FOREIGN KEY(CAR_ID) REFERENCES CAR(CAR_ID),
+	EMPLOYEE_ID CHAR(9) CONSTRAINT MANAGEMENT_EMPLOYEEID_FK FOREIGN KEY (EMPLOYEE_ID) REFERENCES EMPLOYEE(EMPLOYEE_ID)
+	
+);
+CREATE TABLE BUY(
+	BUY_ID INT CONSTRAINT BUY_BUYID_PK PRIMARY KEY (BUY_ID),
+	CUSTOMER_ID CHAR(9) CONSTRAINT BUY_CUSTOMERID_FK FOREIGN KEY (CUSTOMER_ID) REFERENCES CUSTOMER(CUSTOMER_ID),
+	CAR_ID INT CONSTRAINT BUY_CARID_FK FOREIGN KEY (CAR_ID) REFERENCES CAR(CAR_ID),
+	BUY_QUANTITY INT,
+	BUY_DATE DATE
+);
+
+INSERT INTO CUSTOMER VALUES
+('CUST10001', N'HCM Bình Tân', N'Ngô Văn H', '0931112233'),
+('CUST10002', N'HCM Quận 8', N'Lê Thị Y', '0912345678'),
+('CUST10003', N'Đồng Nai', N'Phạm Hoàng T', '0908765432'),
+('CUST10004', N'Bình Thuận', N'Trần Mỹ D', '0987654321'),
+('CUST10005', N'Hà Nội Ba Đình', N'Vũ Văn L', '0918899776'),
+('CUST10006', N'Đà Nẵng Hải Châu', N'Đỗ Nhật Q', '0944455566'),
+('CUST10007', N'Huế', N'Nguyễn Thị X', '0939988776'),
+('CUST10008', N'Cần Thơ Ninh Kiều', N'Bùi Minh K', '0923344556'),
+('CUST10009', N'Bến Tre', N'Dương Thị M', '0977332211'),
+('CUST10010', N'Hải Phòng', N'Đinh Văn U', '0961239876'),
+('CUST10011', N'HCM Gò Vấp', N'Nguyễn Minh A', '0901112234'),
+('CUST10012', N'HCM Tân Bình', N'Phan Thị B', '0912223345'),
+('CUST10013', N'HCM Quận 3', N'Hoàng Văn C', '0923334456'),
+('CUST10014', N'HCM Quận 1', N'Trịnh Mỹ D', '0934445567'),
+('CUST10015', N'HCM Thủ Đức', N'Đặng Anh E', '0945556678'),
+('CUST10016', N'Bình Dương', N'Lưu Trọng F', '0956667789'),
+('CUST10017', N'Đồng Nai', N'Phạm Thị G', '0967778890'),
+('CUST10018', N'Long An', N'Võ Văn H', '0978889901'),
+('CUST10019', N'Vũng Tàu', N'Trần Minh I', '0989990012'),
+('CUST10020', N'Tây Ninh', N'Lê Thị J', '0990001123'),
+('CUST10021', N'Bình Phước', N'Vũ Quốc K', '0911002234'),
+('CUST10022', N'An Giang', N'Nguyễn Hữu L', '0922003345'),
+('CUST10023', N'Cà Mau', N'Bùi Mỹ M', '0933004456'),
+('CUST10024', N'Kiên Giang', N'Trần Đăng N', '0944005567'),
+('CUST10025', N'Sóc Trăng', N'Phạm Ngọc O', '0955006678'),
+('CUST10026', N'Hậu Giang', N'Đỗ Thanh P', '0966007789'),
+('CUST10027', N'Bạc Liêu', N'Nguyễn Thị Q', '0977008890'),
+('CUST10028', N'Kon Tum', N'Lê Minh R', '0988009901'),
+('CUST10029', N'Gia Lai', N'Hoàng Thị S', '0999001124'),
+('CUST10030', N'Đắk Lắk', N'Đinh Tiến T', '0902002234'),
+('CUST10031', N'Đắk Nông', N'Võ Thị U', '0913003345'),
+('CUST10032', N'Quảng Nam', N'Vương Minh V', '0924004456'),
+('CUST10033', N'Quảng Ngãi', N'Tạ Thị W', '0935005567'),
+('CUST10034', N'Phú Yên', N'Đoàn Hữu X', '0946006678'),
+('CUST10035', N'Khánh Hòa', N'Huỳnh Thị Y', '0957007789'),
+('CUST10036', N'Ninh Thuận', N'Phan Quốc Z', '0968008891'),
+('CUST10037', N'Lâm Đồng', N'Trịnh Văn AA', '0979009902'),
+('CUST10038', N'Hải Dương', N'Ngô Việt AB', '0980111223'),
+('CUST10039', N'Nam Định', N'Đỗ Thị AC', '0919111223'),
+('CUST10040', N'Nghệ An', N'Hoàng Văn AD', '0928111334');
+
+INSERT INTO EMPLOYEE VALUES
+-- 2 Admin
+('EMP000001',123456789,'admin01',123456,NULL,N'Admin'),
+('EMP000002',223456789,'admin02',111111,NULL,N'Admin'),
+
+-- 8 Employee
+('EMP000003',323456789,'emp01',222222,'EMP000001',N'Employee'),
+('EMP000004',423456789,'emp02',333333,'EMP000001',N'Employee'),
+('EMP000005',523456789,'emp03',444444,'EMP000001',N'Employee'),
+('EMP000006',623456789,'emp04',555555,'EMP000001',N'Employee'),
+('EMP000007',723456789,'emp05',666666,'EMP000002',N'Employee'),
+('EMP000008',823456789,'emp06',777777,'EMP000002',N'Employee'),
+('EMP000009',923456789,'emp07',888888,'EMP000002',N'Employee'),
+('EMP000010',123456780,'emp08',999999,'EMP000002',N'Employee');
+
+
+INSERT INTO CAR VALUES
+(1, N'Toyota Camry',      N'Toyota',     'S', N'Sedan cao cấp, động cơ 2.5L',           900000000, 5, '1.jpg'),
+(2, N'Honda Civic',       N'Honda',      'S', N'Sedan thể thao, tiết kiệm nhiên liệu',  750000000, 6, '2.jpg'),
+(3, N'Kia Seltos',        N'Kia',        'S', N'SUV cỡ nhỏ, thiết kế trẻ trung',        720000000, 8, '3.jpg'),
+(4, N'VinFast Fadil',     N'VinFast',    'H', N'Hatchback đô thị, nhỏ gọn',             450000000, 10,'4.jpg'),
+(5, N'Mazda CX-5',        N'Mazda',      'S', N'SUV 5 chỗ, công nghệ an toàn i-Activsense',850000000,4,'5.jpg'),
+(6, N'Ford Ranger',       N'Ford',       'T', N'Bán tải mạnh mẽ, offroad tốt',         950000000, 3, '6.jpg'),
+(7, N'Hyundai i10',       N'Hyundai',    'H', N'Hatchback giá rẻ, phù hợp đi phố',      360000000, 12,'7.jpg'),
+(8, N'Toyota Vios',       N'Toyota',     'S', N'Sedan phổ thông, bền bỉ',               500000000, 7, '8.jpg'),
+(9, N'Mercedes C300',     N'Mercedes',   'S', N'Sedan hạng sang AMG',                  2200000000,2,'9.jpg'),
+(10,N'Audi Q5',           N'Audi',       'S', N'SUV sang trọng, hệ dẫn quattro',       2600000000,1,'10.jpg');
+
+INSERT INTO MANAGEMENT VALUES
+(1, 1, 'EMP000002'),
+(2, 2, 'EMP000003'),
+(3, 3, 'EMP000004'),
+(4, 4, 'EMP000005'),
+(5, 5, 'EMP000006'),
+(6, 6, 'EMP000007'),
+(7, 7, 'EMP000008'),
+(8, 8, 'EMP000009'),
+(9, 9, 'EMP000010'),
+(10,10,'EMP000010');
+
+
+INSERT INTO BUY VALUES
+(1, 'CUST10001', 1, 1, '2025-01-05'),
+(2, 'CUST10002', 3, 2, '2025-01-08'),
+(3, 'CUST10003', 2, 1, '2025-01-12'),
+(4, 'CUST10004', 5, 1, '2025-01-15'),
+(5, 'CUST10005', 7, 1, '2025-01-18'),
+(6, 'CUST10006', 4, 1, '2025-01-20'),
+(7, 'CUST10007', 6, 1, '2025-01-22'),
+(8, 'CUST10008', 8, 2, '2025-01-25'),
+(9, 'CUST10009', 9, 1, '2025-01-27'),
+(10,'CUST10010',10,1, '2025-01-30'),
+(11, 'CUST10011', 2, 1, '2025-02-01'),
+(12, 'CUST10012', 4, 2, '2025-02-02'),
+(13, 'CUST10013', 1, 1, '2025-02-03'),
+(14, 'CUST10014', 3, 1, '2025-02-04'),
+(15, 'CUST10015', 5, 1, '2025-02-05'),
+(16, 'CUST10016', 7, 1, '2025-02-06'),
+(17, 'CUST10017', 6, 1, '2025-02-07'),
+(18, 'CUST10018', 8, 2, '2025-02-08'),
+(19, 'CUST10019', 9, 1, '2025-02-09'),
+(20, 'CUST10020', 10,1, '2025-02-10'),
+(21, 'CUST10021', 1, 2, '2025-02-11'),
+(22, 'CUST10022', 2, 1, '2025-02-12'),
+(23, 'CUST10023', 4, 1, '2025-02-13'),
+(24, 'CUST10024', 3, 1, '2025-02-14'),
+(25, 'CUST10025', 5, 2, '2025-02-15'),
+(26, 'CUST10026', 7, 1, '2025-02-16'),
+(27, 'CUST10027', 6, 1, '2025-02-17'),
+(28, 'CUST10028', 8, 1, '2025-02-18'),
+(29, 'CUST10029', 9, 2, '2025-02-19'),
+(30, 'CUST10030', 10,1, '2025-02-20');
+
+
+

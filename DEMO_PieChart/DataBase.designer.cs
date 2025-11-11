@@ -22,50 +22,58 @@ namespace DEMO_PieChart
 	using System;
 	
 	
-	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="CarManagement")]
-	public partial class CarDataDataContext : System.Data.Linq.DataContext
+	[global::System.Data.Linq.Mapping.DatabaseAttribute(Name="Database2")]
+	public partial class DataBaseDataContext : System.Data.Linq.DataContext
 	{
 		
 		private static System.Data.Linq.Mapping.MappingSource mappingSource = new AttributeMappingSource();
 		
     #region Extensibility Method Definitions
     partial void OnCreated();
-    partial void InsertCAR(CAR instance);
-    partial void UpdateCAR(CAR instance);
-    partial void DeleteCAR(CAR instance);
     partial void InsertBUY(BUY instance);
     partial void UpdateBUY(BUY instance);
     partial void DeleteBUY(BUY instance);
+    partial void InsertCAR(CAR instance);
+    partial void UpdateCAR(CAR instance);
+    partial void DeleteCAR(CAR instance);
     #endregion
 		
-		public CarDataDataContext() : 
-				base(global::DEMO_PieChart.Properties.Settings.Default.CarManagementConnectionString, mappingSource)
+		public DataBaseDataContext() : 
+				base(global::DEMO_PieChart.Properties.Settings.Default.Database2ConnectionString, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public CarDataDataContext(string connection) : 
+		public DataBaseDataContext(string connection) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public CarDataDataContext(System.Data.IDbConnection connection) : 
+		public DataBaseDataContext(System.Data.IDbConnection connection) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public CarDataDataContext(string connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
+		public DataBaseDataContext(string connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();
 		}
 		
-		public CarDataDataContext(System.Data.IDbConnection connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
+		public DataBaseDataContext(System.Data.IDbConnection connection, System.Data.Linq.Mapping.MappingSource mappingSource) : 
 				base(connection, mappingSource)
 		{
 			OnCreated();
+		}
+		
+		public System.Data.Linq.Table<BUY> BUYs
+		{
+			get
+			{
+				return this.GetTable<BUY>();
+			}
 		}
 		
 		public System.Data.Linq.Table<CAR> CARs
@@ -75,12 +83,203 @@ namespace DEMO_PieChart
 				return this.GetTable<CAR>();
 			}
 		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.BUY")]
+	public partial class BUY : INotifyPropertyChanging, INotifyPropertyChanged
+	{
 		
-		public System.Data.Linq.Table<BUY> BUYs
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private string _BUY_ID;
+		
+		private string _CUSTOMER_ID;
+		
+		private string _CAR_ID;
+		
+		private System.Nullable<int> _BUY_QUANTITY;
+		
+		private System.Nullable<System.DateTime> _BUY_DATE;
+		
+		private EntityRef<CAR> _CAR;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnBUY_IDChanging(string value);
+    partial void OnBUY_IDChanged();
+    partial void OnCUSTOMER_IDChanging(string value);
+    partial void OnCUSTOMER_IDChanged();
+    partial void OnCAR_IDChanging(string value);
+    partial void OnCAR_IDChanged();
+    partial void OnBUY_QUANTITYChanging(System.Nullable<int> value);
+    partial void OnBUY_QUANTITYChanged();
+    partial void OnBUY_DATEChanging(System.Nullable<System.DateTime> value);
+    partial void OnBUY_DATEChanged();
+    #endregion
+		
+		public BUY()
+		{
+			this._CAR = default(EntityRef<CAR>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BUY_ID", DbType="Char(9) NOT NULL", CanBeNull=false, IsPrimaryKey=true)]
+		public string BUY_ID
 		{
 			get
 			{
-				return this.GetTable<BUY>();
+				return this._BUY_ID;
+			}
+			set
+			{
+				if ((this._BUY_ID != value))
+				{
+					this.OnBUY_IDChanging(value);
+					this.SendPropertyChanging();
+					this._BUY_ID = value;
+					this.SendPropertyChanged("BUY_ID");
+					this.OnBUY_IDChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CUSTOMER_ID", DbType="Char(9)")]
+		public string CUSTOMER_ID
+		{
+			get
+			{
+				return this._CUSTOMER_ID;
+			}
+			set
+			{
+				if ((this._CUSTOMER_ID != value))
+				{
+					this.OnCUSTOMER_IDChanging(value);
+					this.SendPropertyChanging();
+					this._CUSTOMER_ID = value;
+					this.SendPropertyChanged("CUSTOMER_ID");
+					this.OnCUSTOMER_IDChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CAR_ID", DbType="Char(9)")]
+		public string CAR_ID
+		{
+			get
+			{
+				return this._CAR_ID;
+			}
+			set
+			{
+				if ((this._CAR_ID != value))
+				{
+					if (this._CAR.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnCAR_IDChanging(value);
+					this.SendPropertyChanging();
+					this._CAR_ID = value;
+					this.SendPropertyChanged("CAR_ID");
+					this.OnCAR_IDChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BUY_QUANTITY", DbType="Int")]
+		public System.Nullable<int> BUY_QUANTITY
+		{
+			get
+			{
+				return this._BUY_QUANTITY;
+			}
+			set
+			{
+				if ((this._BUY_QUANTITY != value))
+				{
+					this.OnBUY_QUANTITYChanging(value);
+					this.SendPropertyChanging();
+					this._BUY_QUANTITY = value;
+					this.SendPropertyChanged("BUY_QUANTITY");
+					this.OnBUY_QUANTITYChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BUY_DATE", DbType="Date")]
+		public System.Nullable<System.DateTime> BUY_DATE
+		{
+			get
+			{
+				return this._BUY_DATE;
+			}
+			set
+			{
+				if ((this._BUY_DATE != value))
+				{
+					this.OnBUY_DATEChanging(value);
+					this.SendPropertyChanging();
+					this._BUY_DATE = value;
+					this.SendPropertyChanged("BUY_DATE");
+					this.OnBUY_DATEChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="CAR_BUY", Storage="_CAR", ThisKey="CAR_ID", OtherKey="CAR_ID", IsForeignKey=true)]
+		public CAR CAR
+		{
+			get
+			{
+				return this._CAR.Entity;
+			}
+			set
+			{
+				CAR previousValue = this._CAR.Entity;
+				if (((previousValue != value) 
+							|| (this._CAR.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._CAR.Entity = null;
+						previousValue.BUYs.Remove(this);
+					}
+					this._CAR.Entity = value;
+					if ((value != null))
+					{
+						value.BUYs.Add(this);
+						this._CAR_ID = value.CAR_ID;
+					}
+					else
+					{
+						this._CAR_ID = default(string);
+					}
+					this.SendPropertyChanged("CAR");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
 		}
 	}
@@ -91,7 +290,7 @@ namespace DEMO_PieChart
 		
 		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
 		
-		private int _CAR_ID;
+		private string _CAR_ID;
 		
 		private string _CAR_NAME;
 		
@@ -101,7 +300,7 @@ namespace DEMO_PieChart
 		
 		private string _CAR_DESCRIBE;
 		
-		private System.Nullable<decimal> _CAR_PRICE;
+		private System.Nullable<long> _CAR_PRICE;
 		
 		private System.Nullable<int> _CAR_QUANTITY;
 		
@@ -113,7 +312,7 @@ namespace DEMO_PieChart
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
     partial void OnCreated();
-    partial void OnCAR_IDChanging(int value);
+    partial void OnCAR_IDChanging(string value);
     partial void OnCAR_IDChanged();
     partial void OnCAR_NAMEChanging(string value);
     partial void OnCAR_NAMEChanged();
@@ -123,7 +322,7 @@ namespace DEMO_PieChart
     partial void OnCAR_TYPEChanged();
     partial void OnCAR_DESCRIBEChanging(string value);
     partial void OnCAR_DESCRIBEChanged();
-    partial void OnCAR_PRICEChanging(System.Nullable<decimal> value);
+    partial void OnCAR_PRICEChanging(System.Nullable<long> value);
     partial void OnCAR_PRICEChanged();
     partial void OnCAR_QUANTITYChanging(System.Nullable<int> value);
     partial void OnCAR_QUANTITYChanged();
@@ -137,8 +336,8 @@ namespace DEMO_PieChart
 			OnCreated();
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CAR_ID", DbType="Int NOT NULL", IsPrimaryKey=true)]
-		public int CAR_ID
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CAR_ID", DbType="Char(9) NOT NULL", CanBeNull=false, IsPrimaryKey=true)]
+		public string CAR_ID
 		{
 			get
 			{
@@ -237,8 +436,8 @@ namespace DEMO_PieChart
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CAR_PRICE", DbType="Decimal(12,2)")]
-		public System.Nullable<decimal> CAR_PRICE
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CAR_PRICE", DbType="BigInt")]
+		public System.Nullable<long> CAR_PRICE
 		{
 			get
 			{
@@ -340,205 +539,6 @@ namespace DEMO_PieChart
 		{
 			this.SendPropertyChanging();
 			entity.CAR = null;
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.BUY")]
-	public partial class BUY : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private int _BUY_ID;
-		
-		private string _CUSTOMER_ID;
-		
-		private System.Nullable<int> _CAR_ID;
-		
-		private System.Nullable<int> _BUY_QUANTITY;
-		
-		private System.Nullable<System.DateTime> _BUY_DATE;
-		
-		private EntityRef<CAR> _CAR;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnBUY_IDChanging(int value);
-    partial void OnBUY_IDChanged();
-    partial void OnCUSTOMER_IDChanging(string value);
-    partial void OnCUSTOMER_IDChanged();
-    partial void OnCAR_IDChanging(System.Nullable<int> value);
-    partial void OnCAR_IDChanged();
-    partial void OnBUY_QUANTITYChanging(System.Nullable<int> value);
-    partial void OnBUY_QUANTITYChanged();
-    partial void OnBUY_DATEChanging(System.Nullable<System.DateTime> value);
-    partial void OnBUY_DATEChanged();
-    #endregion
-		
-		public BUY()
-		{
-			this._CAR = default(EntityRef<CAR>);
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BUY_ID", DbType="Int NOT NULL", IsPrimaryKey=true)]
-		public int BUY_ID
-		{
-			get
-			{
-				return this._BUY_ID;
-			}
-			set
-			{
-				if ((this._BUY_ID != value))
-				{
-					this.OnBUY_IDChanging(value);
-					this.SendPropertyChanging();
-					this._BUY_ID = value;
-					this.SendPropertyChanged("BUY_ID");
-					this.OnBUY_IDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CUSTOMER_ID", DbType="Char(9)")]
-		public string CUSTOMER_ID
-		{
-			get
-			{
-				return this._CUSTOMER_ID;
-			}
-			set
-			{
-				if ((this._CUSTOMER_ID != value))
-				{
-					this.OnCUSTOMER_IDChanging(value);
-					this.SendPropertyChanging();
-					this._CUSTOMER_ID = value;
-					this.SendPropertyChanged("CUSTOMER_ID");
-					this.OnCUSTOMER_IDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CAR_ID", DbType="Int")]
-		public System.Nullable<int> CAR_ID
-		{
-			get
-			{
-				return this._CAR_ID;
-			}
-			set
-			{
-				if ((this._CAR_ID != value))
-				{
-					if (this._CAR.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnCAR_IDChanging(value);
-					this.SendPropertyChanging();
-					this._CAR_ID = value;
-					this.SendPropertyChanged("CAR_ID");
-					this.OnCAR_IDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BUY_QUANTITY", DbType="Int")]
-		public System.Nullable<int> BUY_QUANTITY
-		{
-			get
-			{
-				return this._BUY_QUANTITY;
-			}
-			set
-			{
-				if ((this._BUY_QUANTITY != value))
-				{
-					this.OnBUY_QUANTITYChanging(value);
-					this.SendPropertyChanging();
-					this._BUY_QUANTITY = value;
-					this.SendPropertyChanged("BUY_QUANTITY");
-					this.OnBUY_QUANTITYChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BUY_DATE", DbType="Date")]
-		public System.Nullable<System.DateTime> BUY_DATE
-		{
-			get
-			{
-				return this._BUY_DATE;
-			}
-			set
-			{
-				if ((this._BUY_DATE != value))
-				{
-					this.OnBUY_DATEChanging(value);
-					this.SendPropertyChanging();
-					this._BUY_DATE = value;
-					this.SendPropertyChanged("BUY_DATE");
-					this.OnBUY_DATEChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="CAR_BUY", Storage="_CAR", ThisKey="CAR_ID", OtherKey="CAR_ID", IsForeignKey=true)]
-		public CAR CAR
-		{
-			get
-			{
-				return this._CAR.Entity;
-			}
-			set
-			{
-				CAR previousValue = this._CAR.Entity;
-				if (((previousValue != value) 
-							|| (this._CAR.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._CAR.Entity = null;
-						previousValue.BUYs.Remove(this);
-					}
-					this._CAR.Entity = value;
-					if ((value != null))
-					{
-						value.BUYs.Add(this);
-						this._CAR_ID = value.CAR_ID;
-					}
-					else
-					{
-						this._CAR_ID = default(Nullable<int>);
-					}
-					this.SendPropertyChanged("CAR");
-				}
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
 		}
 	}
 }
